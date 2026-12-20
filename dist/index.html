@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIGHT Launcher — Sakura Edition</title>
+<style>
+:root{
+  --pink:#ff35d2;--pink2:#ff79e8;--purple:#8c35ff;--violet:#b76cff;
+  --ink:#100719;--glass:rgba(22,7,39,.78);--line:rgba(255,91,232,.48);
+  --muted:#d9c8e9;--white:#fff8ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--white);background:#100719}
+body{min-height:100vh;overflow-x:hidden}
+.wallpaper{position:fixed;inset:0;background:
+ linear-gradient(90deg,rgba(12,3,25,.50),rgba(18,4,32,.10) 45%,rgba(13,3,25,.48)),
+ linear-gradient(0deg,rgba(12,3,25,.82),transparent 45%,rgba(12,3,25,.15)),
+ url("assets/sakura-anime-background.png") center/cover no-repeat;z-index:-2}
+.wallpaper:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,transparent 10%,rgba(12,2,25,.25) 80%)}
+.app{width:min(1600px,100%);min-height:100vh;margin:auto;padding:14px;display:grid;grid-template-columns:205px minmax(0,1fr) 300px;grid-template-rows:58px minmax(440px,1fr) auto;gap:14px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:19px;box-shadow:0 0 22px rgba(255,37,211,.16),inset 0 0 20px rgba(151,56,255,.08);backdrop-filter:blur(16px)}
+.sidebar{grid-column:1;grid-row:1/4;padding:18px 13px;display:flex;flex-direction:column;gap:14px}
+.brand{text-align:center;padding:5px 0 17px}
+.crown{font-size:38px;color:#ff5ce7;text-shadow:0 0 18px var(--pink)}
+.brand h1{font-size:25px;letter-spacing:2px;margin:2px 0 0}
+.brand small{color:#d9b6ed;letter-spacing:1.8px}
+.nav{display:grid;gap:7px}
+.nav button,.side-action{width:100%;border:1px solid transparent;background:transparent;color:#f5e8ff;text-align:left;padding:12px 13px;border-radius:12px;font-size:14px;cursor:pointer;transition:.2s}
+.nav button:hover,.nav button.active{background:linear-gradient(100deg,rgba(255,34,210,.34),rgba(126,37,255,.25));border-color:#ff56e5;box-shadow:0 0 15px #e52cc866}
+.nav b{display:inline-block;width:28px;color:#ff7be9;font-size:17px}
+.side-bottom{margin-top:auto;display:grid;gap:10px}
+.profile-mini{display:flex;align-items:center;gap:10px;padding:11px;border-radius:13px;background:#240d3b;border:1px solid #a83cdb}
+.avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff45d4,#6430e9);border:2px solid #ff8aef;font-size:20px}
+.status{font-size:11px;color:#50ffad;margin-top:3px}
+.topbar{grid-column:2/4;grid-row:1;display:flex;align-items:center;gap:12px}
+.search{flex:1;max-width:490px;padding:11px 16px;border-radius:30px;background:rgba(18,5,35,.78);border:1px solid #a94de2;color:#f7eaff}
+.search input{background:none;border:0;outline:0;color:white;width:90%;font-size:13px}
+.top-pill{padding:9px 13px;border-radius:22px;background:rgba(19,5,37,.76);border:1px solid #8c3cc4;font-size:12px;white-space:nowrap}
+.window-actions{margin-left:auto;display:flex;gap:8px}
+.window-actions button{width:34px;height:34px;border:1px solid #8c3cc4;border-radius:50%;background:#1c0a32;color:white;cursor:pointer}
+.main{grid-column:2;grid-row:2;display:flex;flex-direction:column;justify-content:flex-end;gap:15px;min-width:0}
+.hero-copy{margin-top:auto;padding:20px 22px 0;max-width:700px;text-shadow:0 3px 18px #16001e}
+.hero-copy .eyebrow{color:#ffc3f4;letter-spacing:3px;text-transform:uppercase;font-size:11px}
+.hero-copy h2{font-size:clamp(44px,6vw,82px);line-height:.9;margin:9px 0;color:#fff;text-shadow:0 0 18px #ff39db,0 4px 0 #6421a8;letter-spacing:-3px}
+.hero-copy p{font-size:15px;color:#f5d9ff;margin:12px 0}
+.launch-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 15px}
+.select-card{min-width:180px;padding:12px 15px;display:flex;align-items:center;gap:11px;cursor:pointer;color:white}
+.grass{font-size:27px}
+.select-card small{display:block;color:#cbb7dc;font-size:11px;margin-bottom:3px}
+.select-card strong{font-size:14px}
+.play{flex:1;min-width:210px;border:1px solid #ffb2f4;border-radius:16px;padding:17px 20px;color:white;font-size:20px;font-weight:800;letter-spacing:1px;cursor:pointer;background:linear-gradient(110deg,#ff20c5,#a000ff 60%,#702bff);box-shadow:0 0 28px #ff28d9a8,inset 0 1px 0 #ffd5fb;transition:.2s}
+.play:hover{transform:translateY(-2px);filter:brightness(1.13)}
+.play span{font-size:23px;margin-right:10px}
+.client-toggle{min-width:175px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px}
+.client-toggle small{display:block;color:#62ffb6;font-size:11px;margin-top:4px}
+.switch{width:43px;height:24px;border-radius:20px;background:#ff31d1;padding:3px;cursor:pointer}
+.switch:after{content:"";display:block;width:18px;height:18px;background:white;border-radius:50%;margin-left:19px;transition:.2s}
+.switch.off{background:#51405f}.switch.off:after{margin-left:0}
+.lower{display:grid;grid-template-columns:1.1fr 1fr;gap:13px}
+.panel{padding:14px}
+.panel h3{margin:0 0 12px;font-size:14px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.quick{padding:13px 5px;text-align:center;border-radius:12px;background:rgba(49,13,76,.8);border:1px solid #8735b8;cursor:pointer;color:white}
+.quick:hover{background:#64208c}
+.quick i{display:block;font-style:normal;font-size:23px;color:#ff69e6;margin-bottom:5px}
+.quick span{font-size:11px}
+.feature{min-height:160px;display:flex;align-items:end;padding:15px;border-radius:13px;background:linear-gradient(0deg,rgba(13,3,27,.9),transparent 75%),url("assets/sakura-anime-background.png") center 70%/cover;border:1px solid #a64dd4}
+.feature strong{font-size:17px}.feature p{font-size:11px;color:#e8d6f3;margin:5px 0 0}
+.right{grid-column:3;grid-row:2/4;display:flex;flex-direction:column;gap:13px;min-width:0}
+.right .panel{padding:15px}
+.user-card{display:flex;align-items:center;gap:12px}
+.user-card .avatar{width:54px;height:54px;font-size:25px}
+.user-card strong{font-size:16px}.user-card small{display:block;color:#d3b8e4;margin-top:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:15px}
+.stat{text-align:center;padding:12px 4px;border-radius:12px;background:#1b0a31;border:1px solid #69318e}
+.stat b{display:block;font-size:17px;color:#ff73e8}.stat small{font-size:10px;color:#d8c6e5}
+.announce{display:flex;gap:10px;align-items:center;margin-top:10px}
+.thumb{width:74px;height:58px;border-radius:9px;background:url("assets/sakura-anime-background.png") center/cover;border:1px solid #a84cda;flex-shrink:0}
+.announce strong{font-size:12px}.announce small{display:block;color:#cbb7dc;font-size:10px;margin-top:4px;line-height:1.35}
+.system-bars{display:grid;gap:11px}
+.barline{display:flex;justify-content:space-between;font-size:11px;color:#e6d2f3}
+.track{height:6px;background:#351447;border-radius:8px;overflow:hidden;margin-top:5px}.fill{height:100%;background:linear-gradient(90deg,#ff36d1,#8b4dff);border-radius:8px}
+.footer-strip{grid-column:2;grid-row:3;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.footer-chip{padding:10px 13px;font-size:11px;color:#ead9f5}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);opacity:0;padding:12px 18px;border:1px solid #ff70e9;border-radius:12px;background:#210a35;color:white;box-shadow:0 0 25px #ff28d977;transition:.3s;z-index:5}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+@media(max-width:1050px){.app{grid-template-columns:180px minmax(0,1fr);grid-template-rows:55px auto auto auto}.topbar{grid-column:2}.main{grid-column:2;grid-row:2}.right{grid-column:2;grid-row:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.right .system-panel{grid-column:1/-1}.footer-strip{grid-column:2;grid-row:4}}
+@media(max-width:700px){.app{display:flex;flex-direction:column;padding:8px}.sidebar{order:2}.topbar{order:0;flex-wrap:wrap}.main{order:1;min-height:570px}.right{order:3;display:flex}.footer-strip{order:4}.sidebar{padding:10px}.nav{grid-template-columns:repeat(2,1fr)}.nav button{font-size:12px;padding:9px}.brand{padding:0}.side-bottom{margin-top:0}.hero-copy h2{font-size:48px}.lower{grid-template-columns:1fr}.launch-row{padding:0}.play{order:3}.search{max-width:none}.top-pill{display:none}}
+</style>
+</head>
+<body>
+<div class="wallpaper"></div>
+<div class="app">
+  <aside class="sidebar glass">
+    <div class="brand"><div class="crown">♛</div><h1>LIGHT</h1><small>LAUNCHER · SAKURA</small></div>
+    <nav class="nav" aria-label="Ana menü">
+      <button class="active" data-page="Ana Sayfa"><b>⌂</b>Ana Sayfa</button>
+      <button data-page="Oyun"><b>▶</b>Oyun</button>
+      <button data-page="Modlar"><b>✿</b>Modlar</button>
+      <button data-page="Doku Paketleri"><b>◇</b>Doku Paketleri</button>
+      <button data-page="Sürümler"><b>▣</b>Sürümler</button>
+      <button data-page="Profil"><b>♙</b>Profil</button>
+      <button data-page="Seçenekler"><b>⚙</b>Seçenekler</button>
+      <button data-page="Hakkında"><b>ⓘ</b>Hakkında</button>
+    </nav>
+    <div class="side-bottom">
+      <div class="profile-mini"><div class="avatar">🌸</div><div><b>KaanEtem</b><div class="status">● Yerel profil</div></div></div>
+      <div class="panel glass" style="padding:11px"><b style="font-size:12px">LIGHT CLIENT</b><div style="font-size:11px;color:#65ffbd;margin-top:5px">Entegrasyon hazır olduğunda burada yönetilir.</div></div>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <div class="search">⌕ <input aria-label="Ara" placeholder="Mod, sürüm veya özellik ara..."></div>
+    <div class="top-pill">◉ FPS <b>—</b></div><div class="top-pill">▣ RAM <b>—</b></div><div class="top-pill">◌ Discord <b style="color:#ff8de9">Bağlı değil</b></div>
+    <div class="window-actions"><button title="Bildirimler">♧</button><button title="Küçült">—</button><button title="Büyüt">□</button><button title="Kapat">×</button></div>
+  </header>
+
+  <main class="main">
+    <section class="hero-copy">
+      <div class="eyebrow">✦ MINECRAFT DENEYİMİNİ YENİDEN KEŞFET ✦</div>
+      <h2>LIGHT<br>Launcher</h2>
+      <p>Hayallerinin ötesinde bir Minecraft deneyimi.</p>
+    </section>
+    <section class="launch-row">
+      <button class="select-card glass" data-action="Sürüm seçimi"><span class="grass">▣</span><span><small>SEÇİLİ SÜRÜM</small><strong>1.21.4 · Fabric</strong></span>⌄</button>
+      <button class="play" data-action="Oyun başlatma"><span>▶</span> OYUNU BAŞLAT</button>
+      <div class="client-toggle glass"><div><b>LIGHT CLIENT</b><small id="clientState">● Etkin</small></div><button class="switch" id="clientSwitch" aria-label="LIGHT CLIENT aç/kapat"></button></div>
+    </section>
+    <section class="lower">
+      <div class="panel glass">
+        <h3>✦ HIZLI ERİŞİM</h3>
+        <div class="quick-grid">
+          <button class="quick" data-page="Modlar"><i>✿</i><span>Modlar</span></button>
+          <button class="quick" data-page="Doku Paketleri"><i>▰</i><span>Paketler</span></button>
+          <button class="quick" data-page="Sürümler"><i>◇</i><span>Sürümler</span></button>
+          <button class="quick" data-page="Seçenekler"><i>⚙</i><span>Seçenekler</span></button>
+        </div>
+      </div>
+      <div class="panel glass">
+        <h3>★ ÖNE ÇIKAN</h3>
+        <div class="feature"><div><strong>Sakura dünyasına hoş geldin!</strong><p>LIGHT Launcher ile kendi maceranı başlat.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="right">
+    <section class="panel glass">
+      <div class="user-card"><div class="avatar">🌸</div><div><strong>KaanEtem</strong><small>Yerel profil · Çevrimdışı</small></div></div>
+      <div class="stats"><div class="stat"><b>—</b><small>FPS</small></div><div class="stat"><b>—</b><small>RAM</small></div><div class="stat"><b>—</b><small>Ping</small></div></div>
+    </section>
+    <section class="panel glass">
+      <h3>♢ DUYURULAR</h3>
+      <div class="announce"><div class="thumb"></div><div><strong>LIGHT Launcher</strong><small>Sakura Edition arayüzü. Görsel prototip.</small></div></div>
+      <div class="announce"><div class="thumb"></div><div><strong>LIGHT CLIENT</strong><small>İstemci entegrasyonu sonraki aşamada bağlanacak.</small></div></div>
+    </section>
+    <section class="panel glass system-panel">
+      <h3>▥ SİSTEM GÖSTERGESİ</h3>
+      <div class="system-bars">
+        <div><div class="barline"><span>İşlemci</span><b>Canlı veri bekleniyor</b></div><div class="track"><div class="fill" style="width:35%"></div></div></div>
+        <div><div class="barline"><span>Bellek</span><b>Canlı veri bekleniyor</b></div><div class="track"><div class="fill" style="width:58%"></div></div></div>
+        <div><div class="barline"><span>Grafik</span><b>Canlı veri bekleniyor</b></div><div class="track"><div class="fill" style="width:72%"></div></div></div>
+      </div>
+    </section>
+  </aside>
+  <footer class="footer-strip">
+    <div class="footer-chip glass">♛ LIGHT Launcher · Sakura Edition</div>
+    <div class="footer-chip glass">Arayüz prototipi · 1280×720 uyumlu</div>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const toast=document.getElementById('toast');
+let toastTimer;
+function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2300)}
+document.querySelectorAll('[data-page]').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('.nav button').forEach(item=>item.classList.toggle('active',item.dataset.page===button.dataset.page));
+  notify(button.dataset.page+' sayfası için arayüz alanı hazırlanacak.');
+}));
+document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>notify(button.dataset.action+' henüz oyun motoruna bağlı değil.')));
+const sw=document.getElementById('clientSwitch'),state=document.getElementById('clientState');
+sw.addEventListener('click',()=>{sw.classList.toggle('off');const on=!sw.classList.contains('off');state.textContent=on?'● Etkin':'○ Devre dışı';notify('LIGHT CLIENT görsel anahtarı: '+(on?'Etkin':'Devre dışı'));});
+document.querySelectorAll('.window-actions button').forEach((b,i)=>b.addEventListener('click',()=>notify(['Bildirim paneli','Pencere küçültme, uygulama kabuğuna bağlanacak','Pencere büyütme, uygulama kabuğuna bağlanacak','Kapatma, uygulama kabuğuna bağlanacak'][i])));
+</script>
+</body>
+</html>
