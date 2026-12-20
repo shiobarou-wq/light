@@ -8,10 +8,10 @@ Open `index.html` directly or use `run-light-launcher.cmd` on Windows.
 
 Portable release files are available in `dist/`:
 
-- `LIGHT-Launcher-Sakura.exe`
 - `LIGHT-Launcher-Sakura.zip`
 
-The EXE opens the local static UI in the default browser and does not require installation.
+The ZIP is an HTML-only static package. It does not contain an executable, installer, or
+background process. Open `run-light-launcher.cmd` to launch the local HTML preview.
 
 ## Prototype status
 
